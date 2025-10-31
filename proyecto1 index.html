@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>NutriClínica Pro</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --jade:#2E8B57;
+      --gold:#C7A76C;
+      --bg:#f7f7f7;
+      --card:#ffffff;
+      --muted:#666;
+      --radius:12px;
+    }
+    *{box-sizing:border-box}
+    body{
+      font-family:'Inter',sans-serif;
+      margin:0;
+      background:var(--bg);
+      color:#222;
+      -webkit-font-smoothing:antialiased;
+    }
+    a{color:inherit;text-decoration:none}
+    header{
+      background:#fff;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:20px;
+      padding:14px 22px;
+      border-bottom:1px solid rgba(199,167,108,0.18);
+      position:sticky; top:0; z-index:50;
+    }
+    .logo-wrap{display:flex;gap:12px;align-items:center}
+    .logo-img{height:44px;width:44px;object-fit:contain;border-radius:8px}
+    .brand{font-weight:700;color:var(--jade);font-size:1.15rem}
+    nav ul{list-style:none;display:flex;gap:18px;margin:0;padding:0}
+    nav a{color:var(--jade);font-weight:600}
+    .hero{
+      background:#fff;
+      text-align:center;
+      padding:48px 20px;
+      border-bottom:1px solid rgba(199,167,108,0.08);
+    }
+    .hero h1{color:var(--jade);font-size:1.6rem;margin-bottom:14px}
+    .hero p{color:var(--muted);margin-bottom:20px}
+    .btn-primary{
+      background:var(--jade); color:#fff; padding:12px 20px; border-radius:10px; font-weight:700; display:inline-block;
+      box-shadow: 0 6px 18px rgba(46,139,87,0.12);
+    }
+    main{max-width:1200px;margin:26px auto;padding:0 18px}
+    .layout{display:flex;gap:20px;align-items:flex-start;flex-wrap:wrap}
+    /* chat panel */
+    .chat-area{flex:2;min-width:300px;background:var(--card);padding:18px;border-radius:var(--radius);box-shadow:0 6px 18px rgba(0,0,0,0.04)}
+    .chat-area .note{color:var(--jade);font-weight:700;text-align:center;padding:36px 10px}
+    .chat-area .open-chat{display:flex;justify-content:center;margin-top:8px}
+    .chat-area .open-chat .btn-primary{padding:10px 16px}
+    /* sidebar filters */
+    .sidebar{flex:1;min-width:220px;background:var(--card);padding:18px;border-radius:var(--radius);box-shadow:0 6px 18px rgba(0,0,0,0.04)}
+    .sidebar h3{color:var(--jade);margin-bottom:12px}
+    .filters{display:flex;flex-direction:column;gap:8px}
+    .filter-btn{
+      background:transparent;border:1px solid rgba(46,139,87,0.12);color:var(--jade);padding:10px;border-radius:8px;font-weight:600;cursor:pointer;text-align:left;
+    }
+    .filter-btn.active{background:linear-gradient(90deg,var(--jade),#1e5c3b); color:#fff; border-color:transparent}
+    /* info box under chat */
+    .info-box{margin-top:18px;background:var(--card);padding:16px;border-radius:10px;box-shadow:0 6px 18px rgba(0,0,0,0.03);display:none}
+    .info-box h4{color:var(--jade);margin-bottom:6px}
+    .info-row{margin-bottom:10px}
+    .muted{color:var(--muted);font-size:0.95rem}
+    .plate-img{max-width:320px;width:100%;border-radius:8px;margin-top:10px;box-shadow:0 6px 18px rgba(0,0,0,0.05)}
+    /* cases */
+    section h2{color:var(--jade);margin:18px 0}
+    .cases-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px}
+    .case-card{background:var(--card);padding:14px;border-radius:10px;box-shadow:0 6px 18px rgba(0,0,0,0.04)}
+    .case-card h4{color:var(--jade);margin-bottom:6px}
+    .case-card p{color:var(--muted);font-size:0.95rem;margin-bottom:10px}
+    .case-footer{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+    .case-footer .btn-secondary{background:transparent;border:1px solid var(--jade);color:var(--jade);padding:8px 12px;border-radius:8px;font-weight:600;cursor:pointer}
+    .case-footer .btn-secondary:hover{background:rgba(46,139,87,0.06)}
+    .mcq{margin-top:10px}
+    .mcq label{display:block;margin-bottom:8px;padding:8px;border-radius:8px;border:1px solid #eee;cursor:pointer}
+    .mcq input[type="radio"]{margin-right:8px}
+    .feedback{margin-top:8px;padding:10px;border-radius:8px;background:#f3f3f3;border-left:4px solid var(--jade);display:none}
+    /* resources and guides */
+    .resources-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px;margin-top:8px}
+    .resource-card{background:var(--card);padding:14px;border-radius:10px;box-shadow:0 6px 18px rgba(0,0,0,0.03)}
+    .resource-card a{display:inline-block;margin-top:8px;background:var(--gold);color:#fff;padding:8px 10px;border-radius:8px;font-weight:700}
+    /* about & footer */
+    .about{margin-top:20px;background:var(--card);padding:16px;border-radius:10px;box-shadow:0 6px 18px rgba(0,0,0,0.03)}
+    footer{background:#e9e9e9;padding:18px;text-align:center;margin-top:26px;font-size:0.9rem}
+    footer .logo-img{height:34px;width:34px}
+    /* responsive */
+    @media(max-width:900px){
+      header{padding:10px}
+      .hero h1{font-size:1.25rem}
+      .layout{flex-direction:column}
+      .sidebar{order:2}
+      .chat-area{order:1}
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="logo-wrap">
+    <!-- Logo from Drive (direct view link) -->
+    <img class="logo-img" src="https://drive.google.com/uc?export=view&id=1513-L3oQHeTqDj38-cPmavSyoaSpeUA8" alt="Logo NutriClínica Pro">
+    <div>
+      <div class="brand">NutriClínica Pro</div>
+      <div style="font-size:0.8rem;color:var(--muted)">Nutrición clínica • Educación en salud</div>
+    </div>
+  </div>
+
+  <nav aria-label="Menú principal">
+    <ul>
+      <li><a href="#home">Inicio</a></li>
+      <li><a href="#chat">Chat</a></li>
+      <li><a href="#cases">Casos clínicos</a></li>
+      <li><a href="#guides">Guías y Recursos</a></li>
+      <li><a href="#about">Sobre Nosotros</a></li>
+    </ul>
+  </nav>
+</header>
+
+<section class="hero" id="home">
+  <h1>Integra la ciencia, la nutrición y la medicina familiar en un solo espacio.</h1>
+  <p class="muted">Herramientas educativas y clínicas pensadas para profesionales y pacientes.</p>
+  <a class="btn-primary" href="https://gemini.google.com/gem/1MxO1FWwRPsj5llAlEJyto_neuxizHHmt?usp=sharing" target="_blank" rel="noopener">Iniciar Chat Clínico</a>
+</section>
+
+<main>
+  <div class="layout" id="chat">
+    <div class="chat-area" aria-labelledby="chat-heading">
+      <h3 id="chat-heading" style="color:var(--jade);margin:0 0 8px 0">Chat Clínico</h3>
+      <p class="note">Abre el chat de NutriClínica Pro en una nueva pestaña para interacciones avanzadas.</p>
+      <div class="open-chat">
+        <a class="btn-primary" href="https://gemini.google.com/gem/1MxO1FWwRPsj5llAlEJyto_neuxizHHmt?usp=sharing" target="_blank" rel="noopener">Abrir Chat Clínico</a>
+      </div>
+
+      <!-- Info box (se mostrará dinámicamente) -->
+      <div id="infoBox" class="info-box" role="region" aria-live="polite">
+        <!-- dinámico -->
+      </div>
+    </div>
+
+    <aside class="sidebar" aria-label="Filtros de contexto">
+      <h3>Filtros de contexto</h3>
+      <div class="filters" id="filters">
+        <button class="filter-btn" data-filter="hta">Hipertensión Arterial (HTA)</button>
+        <button class="filter-btn" data-filter="dm2">Diabetes Mellitus tipo 2 (DM2)</button>
+        <button class="filter-btn" data-filter="obesidad">Obesidad</button>
+        <button class="filter-btn" data-filter="dislipidemia">Dislipidemia</button>
+        <button class="filter-btn" data-filter="educacion">Educación alimentaria</button>
+      </div>
+    </aside>
+  </div>
+
+  <!-- Casos clínicos -->
+  <section id="cases">
+    <h2>Casos Clínicos Interactivos</h2>
+    <p class="muted">Cada caso incluye una pregunta de selección múltiple y retroalimentación. Usa el botón "Analizar con el Chat" para abrir el chat y discutir el caso.</p>
+
+    <div class="cases-grid">
+      <!-- --- Diabetes (3 casos) --- -->
+      <div class="case-card">
+        <h4>DM2 - Caso 1</h4>
+        <p>Paciente masculino, 52 años, diagnóstico reciente de DM2, HbA1c 8.1%, sobrepeso. Objetivo: ajuste dietético inicial.</p>
+        <div class="mcq">
+          <label><input type="radio" name="q-dm1" value="a">Aumentar solo la fibra sin cambiar calorías.</label>
+          <label><input type="radio" name="q-dm1" value="b">Reducir porciones, priorizar carbohidratos complejos y aumentar proteína magra.</label>
+          <label><input type="radio" name="q-dm1" value="c">Eliminar todos los carbohidratos.</label>
+          <label><input type="radio" name="q-dm1" value="d">Doblar la ingesta de grasas para compensar.</label>
+        </div>
+        <div style="display:flex;gap:8px;margin-top:10px" class="case-footer">
+          <button class="btn-secondary" onclick="checkAnswer('q-dm1','b','Correcto. Reducir porciones y priorizar carbohidratos complejos (fibra), junto con proteína magra, ayuda a controlar la glucemia y saciedad. Evitar dietas extremas que eliminan grupos enteros.')">Responder</button>
+          <a class="btn-secondary" href="https://gemini.google.com/gem/1MxO1FWwRPsj5llAlEJyto_neuxizHHmt?usp=sharing" target="_blank">Analizar con el Chat</a>
+        </div>
+        <div id="fb-q-dm1" class="feedback"></div>
+      </div>
+
+      <div class="case-card">
+        <h4>DM2 - Caso 2</h4>
+        <p>Mujer 64 años con DM2 y antecedentes de hipoglucemias por tratamiento. Objetivo: seguridad alimentaria y horario de comidas.</p>
+        <div class="mcq">
+          <label><input type="radio" name="q-dm2" value="a">Evitar meriendas entre comidas.</label>
+          <label><input type="radio" name="q-dm2" value="b">Mantener horarios regulares de comidas y meriendas con fuentes de carbohidrato controlado si toma medicamentos que bajan glucosa.</label>
+          <label><input type="radio" name="q-dm2" value="c">Consumir solo jugos para subir glucosa rápidamente.</label>
+          <label><input type="radio" name="q-dm2" value="d">Aumentar cafeína para subir energía.</label>
+        </div>
+        <div class="case-footer">
+          <button class="btn-secondary" onclick="checkAnswer('q-dm2','b','Correcto. Mantener horarios regulares y meriendas controladas reduce riesgo de hipoglucemia asociada a medicación. Evitar exceso de azúcares simples.')">Responder</button>
+          <a class="btn-secondary" href="https://gemini.google.com/gem/1MxO1FWwRPsj5llAlEJyto_neuxizHHmt?usp=sharing" target="_blank">Analizar con el Chat</a>
+        </div>
+        <div id="fb-q-dm2" class="feedback"></div>
+      </div>
+
+      <div class="case-card">
+        <h4>DM2 - Caso 3</h4>
+        <p>Hombre 45 años, DM2 y sedentarismo. Objetivo: integrar actividad y alimentación.</p>
+        <div class="mcq">
+          <label><input type="radio" name="q-dm3" value="a">Hacer ejercicio intenso sin ajustar ingesta.</label>
+          <label><input type="radio" name="q-dm3" value="b">Combinar actividad física progresiva con alimentación balanceada y control de porciones.</label>
+          <label><input type="radio" name="q-dm3" value="c">Solo tomar suplementos para perder peso.</label>
+          <label><input type="radio" name="q-dm3" value="d">Aumentar solo las grasas en la dieta.</label>
+        </div>
+        <div class="case-footer">
+          <button class="btn-secondary" onclick="checkAnswer('q-dm3','b','Correcto. Progresar en actividad física y ajustar la alimentación es la estrategia más segura y efectiva para mejorar el control glucémico y la composición corporal.')">Responder</button>
+          <a class="btn-secondary" href="https://gemini.google.com/gem/1MxO1FWwRPsj5llAlEJyto_neuxizHHmt?usp=sharing" target="_blank">Analizar con el Chat</a>
+        </div>
+        <div id="fb-q-dm3" class="feedback"></div>
+      </div>
+
+      <!-- --- HTA (3 casos) --- -->
+      <div class="case-card">
+        <h4>HTA - Caso 1</h4>
+        <p>Mujer 60 años con presión 150/95 mmHg y sobrepeso. Objetivo: cambios dietéticos para bajar presión.</p>
+        <div class="mcq">
+          <label><input type="radio" name="q-hta1" value="a">Reducir sal y aumentar frutas/verduras (patrón DASH).</label>
+          <label><input type="radio" name="q-hta1" value="b">Aumentar consumo de alimentos procesados.</label>
+          <label><input type="radio" name="q-hta1" value="c">Eliminar líquidos completamente.</label>
+          <label><input type="radio" name="q-hta1" value="d">Consumir solo suplementos herbales.</label>
+        </div>
+        <div class="case-footer">
+          <button class="btn-secondary" onclick="checkAnswer('q-hta1','a','Correcto. El patrón DASH (bajo en sal, rico en frutas, verduras, lácteos bajos en grasa y granos integrales) ayuda a reducir la presión arterial.')">Responder</button>
+          <a class="btn-secondary" href="https://gemini.google.com/gem/1MxO1FWwRPsj5llAlEJyto_neuxizHHmt?usp=sharing" target="_blank">Analizar con el Chat</a>
+        </div>
+        <div id="fb-q-hta1" class="feedback"></div>
+      </div>
+
+      <div class="case-card">
+        <h4>HTA - Caso 2</h4>
+        <p>Hombre 48 años con HTA y consumo frecuente de sodio (comidas rápidas). Objetivo: estrategias prácticas.</p>
+        <div class="mcq">
+          <label><input type="radio" name="q-hta2" value="a">Elegir opciones bajas en sodio, cocinar con hierbas y revisar etiquetado.</label>
+          <label><input type="radio" name="q-hta2" value="b">Consumir más sal para acostumbrarse.</label>
+          <label><input type="radio" name="q-hta2" value="c">Beber solo bebidas energéticas.</label>
+          <label><input type="radio" name="q-hta2" value="d">Evitar frutas y verduras.</label>
+        </div>
+        <div class="case-footer">
+          <button class="btn-secondary" onclick="checkAnswer('q-hta2','a','Correcto. Etiquetado, cocinar en casa con hierbas y reducir alimentos procesados son medidas prácticas para disminuir consumo de sodio.')">Responder</button>
+          <a class="btn-secondary" href="https://gemini.google.com/gem/1MxO1FWwRPsj5llAlEJyto_neuxizHHmt?usp=sharing" target="_blank">Analizar con el Chat</a>
+        </div>
+        <div id="fb-q-hta2" class="feedback"></div>
+      </div>
+
+      <div class="case-card">
+        <h4>HTA - Caso 3</h4>
+        <p>Mujer 70 años con HTA y CKD leve. Objetivo: balancear proteínas y sodio con seguridad renal.</p>
+        <div class="mcq">
+          <label><input type="radio" name="q-hta3" value="a">Seguir recomendaciones personalizadas con el equipo (ajustar sodio y proteínas según función renal).</label>
+          <label><input type="radio" name="q-hta3" value="b">Aumentar sal para mejorar apetito.</label>
+          <label><input type="radio" name="q-hta3" value="c">Tomar suplementos sin supervisión.</label>
+          <label><input type="radio" name="q-hta3" value="d">Eliminar todas las proteínas.</label>
+        </div>
+        <div class="case-footer">
+          <button class="btn-secondary" onclick="checkAnswer('q-hta3','a','Correcto. Pacientes con enfermedad renal necesitan recomendaciones individualizadas, siempre en coordinación con su equipo médico.')">Responder</button>
+          <a class="btn-secondary" href="https://gemini.google.com/gem/1MxO1FWwRPsj5llAlEJyto_neuxizHHmt?usp=sharing" target="_blank">Analizar con el Chat</a>
+        </div>
+        <div id="fb-q-hta3" class="feedback"></div>
+      </div>
+
+      <!-- --- Obesidad (3 casos) --- -->
+      <div class="case-card">
+        <h4>Obesidad - Caso 1</h4>
+        <p>Hombre 35 años IMC 33, quiere bajar peso pero ha tenido dietas yo-yo. Objetivo: plan sostenible.</p>
+        <div class="mcq">
+          <label><input type="radio" name="q-ob1" value="a">Dieta muy baja en calorías sin seguimiento.</label>
+          <label><input type="radio" name="q-ob1" value="b">Plan gradual con objetivos realistas, control de porciones, y actividad física progresiva.</label>
+          <label><input type="radio" name="q-ob1" value="c">Evitar toda actividad física.</label>
+          <label><input type="radio" name="q-ob1" value="d">Usar solo suplementos.</label>
+        </div>
+        <div class="case-footer">
+          <button class="btn-secondary" onclick="checkAnswer('q-ob1','b','Correcto. Estrategias sostenibles (cambios graduales, metas realistas, apoyo y actividad) tienen mejores resultados a largo plazo.')">Responder</button>
+          <a class="btn-secondary" href="https://gemini.google.com/gem/1MxO1FWwRPsj5llAlEJyto_neuxizHHmt?usp=sharing" target="_blank">Analizar con el Chat</a>
+        </div>
+        <div id="fb-q-ob1" class="feedback"></div>
+      </div>
+
+      <div class="case-card">
+        <h4>Obesidad - Caso 2</h4>
+        <p>Mujer 29 años con obesidad y ansiedad por comer. Objetivo: herramientas conductuales.</p>
+        <div class="mcq">
+          <label><input type="radio" name="q-ob2" value="a">Ignorar señales de hambre y ayunar largas horas.</label>
+          <label><input type="radio" name="q-ob2" value="b">Trabajar técnicas de conciencia alimentaria, identificar desencadenantes y planificar alternativas saludables.</label>
+          <label><input type="radio" name="q-ob2" value="c">Comer sin estructura ni límites.</label>
+          <label><input type="radio" name="q-ob2" value="d">Solo seguir dietas de moda.</label>
+        </div>
+        <div class="case-footer">
+          <button class="btn-secondary" onclick="checkAnswer('q-ob2','b','Correcto. Mindfulness alimentario, regularidad y estrategias para la ansiedad ayudan a reducir episodios de ingesta impulsiva.')">Responder</button>
+          <a class="btn-secondary" href="https://gemini.google.com/gem/1MxO1FWwRPsj5llAlEJyto_neuxizHHmt?usp=sharing" target="_blank">Analizar con el Chat</a>
+        </div>
+        <div id="fb-q-ob2" class="feedback"></div>
+      </div>
+
+      <div class="case-card">
+        <h4>Obesidad - Caso 3</h4>
+        <p>Paciente 50 años con comorbilidades (DM2 y HTA). Objetivo: priorizar medidas con beneficio global.</p>
+        <div class="mcq">
+          <label><input type="radio" name="q-ob3" value="a">Priorizar pérdida de peso gradual con dieta saludable y actividad, buscando mejoría en comorbilidades.</label>
+          <label><input type="radio" name="q-ob3" value="b">Ignorar comorbilidades y enfocarse solo en peso estético.</label>
+          <label><input type="radio" name="q-ob3" value="c">Solo medicación sin cambios de estilo de vida.</label>
+          <label><input type="radio" name="q-ob3" value="d">Eliminar todos los carbohidratos radicalmente.</label>
+        </div>
+        <div class="case-footer">
+          <button class="btn-secondary" onclick="checkAnswer('q-ob3','a','Correcto. En pacientes con comorbilidades, la pérdida de peso gradual y mejoras en alimentación/actividad benefician múltiples condiciones.')">Responder</button>
+          <a class="btn-secondary" href="https://gemini.google.com/gem/1MxO1FWwRPsj5llAlEJyto_neuxizHHmt?usp=sharing" target="_blank">Analizar con el Chat</a>
+        </div>
+        <div id="fb-q-ob3" class="feedback"></div>
+      </div>
+
+      <!-- --- Dislipidemia (3 casos) --- -->
+      <div class="case-card">
+        <h4>Dislipidemia - Caso 1</h4>
+        <p>Hombre 58 años con colesterol LDL elevado. Objetivo: cambios dietéticos iniciales.</p>
+        <div class="mcq">
+          <label><input type="radio" name="q-dl1" value="a">Aumentar grasas trans y reducir fibra.</label>
+          <label><input type="radio" name="q-dl1" value="b">Reducir grasas saturadas, incluir fibra soluble (avena, legumbres) y grasas insaturadas (aceite, pescado).</label>
+          <label><input type="radio" name="q-dl1" value="c">Consumir más carnes procesadas.</label>
+          <label><input type="radio" name="q-dl1" value="d">Eliminar frutas por su azúcar.</label>
+        </div>
+        <div class="case-footer">
+          <button class="btn-secondary" onclick="checkAnswer('q-dl1','b','Correcto. Disminuir grasas saturadas y trans, aumentar fibra soluble y grasas saludables puede reducir LDL.')">Responder</button>
+          <a class="btn-secondary" href="https://gemini.google.com/gem/1MxO1FWwRPsj5llAlEJyto_neuxizHHmt?usp=sharing" target="_blank">Analizar con el Chat</a>
+        </div>
+        <div id="fb-q-dl1" class="feedback"></div>
+      </div>
+
+      <div class="case-card">
+        <h4>Dislipidemia - Caso 2</h4>
+        <p>Mujer 46 años con triglicéridos altos y consumo frecuente de bebidas azucaradas.</p>
+        <div class="mcq">
+          <label><input type="radio" name="q-dl2" value="a">Reducir bebidas azucaradas, priorizar carbohidratos complejos y aumentar actividad.</label>
+          <label><input type="radio" name="q-dl2" value="b">Aumentar consumo de jugos y bebidas para energía.</label>
+          <label><input type="radio" name="q-dl2" value="c">Consumir solo grasas saturadas.</label>
+          <label><input type="radio" name="q-dl2" value="d">Eliminar todo tipo de aceites.</label>
+        </div>
+        <div class="case-footer">
+          <button class="btn-secondary" onclick="checkAnswer('q-dl2','a','Correcto. Reducir azúcares simples y bebidas azucaradas es clave para bajar triglicéridos. Mejora también la actividad física.')">Responder</button>
+          <a class="btn-secondary" href="https://gemini.google.com/gem/1MxO1FWwRPsj5llAlEJyto_neuxizHHmt?usp=sharing" target="_blank">Analizar con el Chat</a>
+        </div>
+        <div id="fb-q-dl2" class="feedback"></div>
+      </div>
+
+      <div class="case-card">
+        <h4>Dislipidemia - Caso 3</h4>
+        <p>Paciente 67 años con riesgo cardiovascular alto. Objetivo: medidas alimentarias y recordar adherencia farmacológica.</p>
+        <div class="mcq">
+          <label><input type="radio" name="q-dl3" value="a">Solo cambios dietéticos sin revisar medicación.</label>
+          <label><input type="radio" name="q-dl3" value="b">Combinar dieta cardioprotectora, control de peso, actividad y revisar adherencia a estatinas si están indicadas.</label>
+          <label><input type="radio" name="q-dl3" value="c">Aumentar grasas saturadas para energía.</label>
+          <label><input type="radio" name="q-dl3" value="d">Evitar pescado y aceite de oliva.</label>
+        </div>
+        <div class="case-footer">
+          <button class="btn-secondary" onclick="checkAnswer('q-dl3','b','Correcto. En riesgo alto, las medidas dietéticas deben acompañar y no reemplazar la medicación cuando está indicada; la adherencia es clave.')">Responder</button>
+          <a class="btn-secondary" href="https://gemini.google.com/gem/1MxO1FWwRPsj5llAlEJyto_neuxizHHmt?usp=sharing" target="_blank">Analizar con el Chat</a>
+        </div>
+        <div id="fb-q-dl3" class="feedback"></div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Guías y recursos -->
+  <section id="guides" style="margin-top:20px">
+    <h2>Guías Clínicas</h2>
+    <div class="resources-grid">
+      <div class="resource-card">
+        <h4>ADA 2025</h4>
+        <a href="https://drive.google.com/file/d/14RWIsQqKJjKNFe6QEtXLUC-m59jDEsZj/view?usp=sharing" target="_blank">Abrir guía</a>
+      </div>
+      <div class="resource-card">
+        <h4>HTA ESC 2025</h4>
+        <a href="https://drive.google.com/file/d/1OyQI8fvbdPiP_TK_IkrhrdrKifdeYp9q/view?usp=sharing" target="_blank">Abrir guía</a>
+      </div>
+      <div class="resource-card">
+        <h4>ACC AHA HTA 2025</h4>
+        <a href="https://drive.google.com/file/d/1I8FxZ6rWPPFUO9QbEVzFPxpZ3Wpd72Nd/view?usp=sharing" target="_blank">Abrir guía</a>
+      </div>
+      <div class="resource-card">
+        <h4>Dislipidemia Colombia 2024</h4>
+        <a href="https://drive.google.com/file/d/1qwRDxk5lBsEPIU-Z7MNS37ECIBAzewcI/view?usp=sharing" target="_blank">Abrir guía</a>
+      </div>
+      <div class="resource-card">
+        <h4>ECS Dislipidemia 2025</h4>
+        <a href="https://drive.google.com/file/d/1Ln4FgYm-Fuy8DXjGTGSjZns5LEnDxHS7/view?usp=sharing" target="_blank">Abrir guía</a>
+      </div>
+      <div class="resource-card">
+        <h4>AACE Dislipidemia 2025</h4>
+        <a href="https://drive.google.com/file/d/1VbdlUObANpOGe86dAv3COUfJ-xJZZqPG/view?usp=sharing" target="_blank">Abrir guía</a>
+      </div>
+      <div class="resource-card">
+        <h4>Documento Técnico ICBF 2024</h4>
+        <a href="https://drive.google.com/file/d/1VWAvvM3Oq1qY9T7cOriQMPRHoHkWBFER/view?usp=sharing" target="_blank">Abrir documento</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Educación alimentaria extra -->
+  <section id="educ" style="margin-top:20px">
+    <h2>Recursos educativos y Educación alimentaria</h2>
+    <div class="about" style="display:flex;flex-direction:column;gap:12px">
+      <div>
+        <h4 style="margin:0;color:var(--jade)">Requerimientos diarios de macronutrientes (orientación general para adultos)</h4>
+        <p class="muted" style="margin-top:6px">
+          • Carbohidratos: 45–55% de las calorías totales. Priorizar granos integrales, frutas, verduras y legumbres.<br>
+          • Proteínas: 15–25% de las calorías totales (aprox. 0.8–1.2 g/kg/día según actividad y necesidades).<br>
+          • Grasas: 25–35% de las calorías totales, dando preferencia a grasas insaturadas (aceite de oliva, aguacate, frutos secos, pescado).
+        </p>
+      </div>
+
+      <div>
+        <h4 style="margin:0;color:var(--jade)">Plato saludable (ejemplo visual)</h4>
+        <!-- imagen "plato saludable" desde Drive -->
+        <img class="plate-img" src="https://drive.google.com/uc?export=view&id=1rn9kLVJ7A9bINUTJtg8bvzGSlyxndAax" alt="Plato saludable">
+        <p class="muted" style="margin-top:8px">Ejemplo: 50% verduras y hortalizas, 25% fuente de carbohidratos integrales, 25% proteína magra + una porción pequeña de grasa saludable.</p>
+      </div>
+
+      <div>
+        <h4 style="margin:0;color:var(--jade)">Ejemplos de comidas saludables</h4>
+        <div class="muted" style="margin-top:6px">
+          <strong>Desayuno:</strong> Avena con leche (o bebida vegetal), una cucharada de semillas (chía o linaza), frutas (banano o guayaba) y un puñado de nueces. Té o café sin azúcar.<br><br>
+          <strong>Almuerzo:</strong> Porción de arroz integral o papa, pechuga de pollo a la plancha, ensalada grande (lechuga, tomate, zanahoria) con aceite de oliva y aguacate, y una porción de frijoles o lentejas.<br><br>
+          <strong>Cena:</strong> Filete de pescado al horno, vegetales al vapor o salteados y una porción pequeña de quinua o yuca. Opcional yogur natural como postre.
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Sobre nosotros -->
+  <section id="about" style="margin-top:20px">
+    <div class="about">
+      <h2>Sobre Nosotros</h2>
+      <p class="muted">NutriClínica Pro es una plataforma educativa y clínica que integra conocimientos de nutrición y medicina familiar con herramientas interactivas para profesionales y pacientes. Nuestro objetivo es entregar mensajes claros, prácticos y basados en buenas prácticas para mejorar la salud y la alimentación.</p>
+      <p class="muted">Contacto: <a href="mailto:andresmarco@unisabana.edu.co">andresmarco@unisabana.edu.co</a></p>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div style="display:flex;gap:10px;align-items:center;justify-content:center">
+    <img class="logo-img" src="https://drive.google.com/uc?export=view&id=1513-L3oQHeTqDj38-cPmavSyoaSpeUA8" alt="logo">
+    <div>
+      <div style="font-weight:700">NutriClínica Pro</div>
+      <div style="font-size:0.9rem;color:var(--muted)">Andrés Felipe Martínez Contreras, MD • Medicina Familiar • Universidad de la Sabana</div>
+      <div style="font-size:0.9rem;color:var(--muted)"><a href="mailto:andresmarco@unisabana.edu.co">andresmarco@unisabana.edu.co</a></div>
+    </div>
+  </div>
+  <div style="margin-top:12px;color:var(--muted)">&copy; 2025 NutriClínica Pro. Todos los derechos reservados. <a href="#" style="color:var(--jade)">Aviso de privacidad</a></div>
+</footer>
+
+<script>
+  // Contenido de cada filtro (lenguaje claro para pacientes)
+  const filterContent = {
+    hta: {
+      title: 'Hipertensión Arterial (HTA)',
+      definition: 'La hipertensión arterial es cuando la presión de la sangre en las arterias es más alta de lo normal de forma sostenida.',
+      symptoms: 'A menudo no da síntomas; algunas personas sienten dolor cabeza, mareo o sensación de zumbido. Muchas veces se detecta en un control de rutina.',
+      recommendations: 'Reducir sal en la comida, aumentar frutas y verduras, limitar alimentos procesados, mantener un peso saludable, realizar actividad física regular (caminar 30 min diarios) y evitar el tabaquismo y exceso de alcohol. Seguir las indicaciones del médico sobre medicación.'
+    },
+    dm2: {
+      title: 'Diabetes Mellitus tipo 2 (DM2)',
+      definition: 'Es una condición en la que el cuerpo tiene dificultades para usar la glucosa (azúcar) correctamente, lo que aumenta los niveles de azúcar en la sangre.',
+      symptoms: 'Sed aumentada, orinar más, cansancio, visión borrosa o infecciones que tardan en curar. A veces no hay síntomas al inicio.',
+      recommendations: 'Controlar porciones y tipos de carbohidratos (preferir integrales), frecuencia de comidas regular, aumentar fibra (verduras, legumbres), incluir proteína magra en las comidas y mantener actividad física diaria. Monitorizar glucosa si el médico lo indica.'
+    },
+    obesidad: {
+      title: 'Obesidad',
+      definition: 'Es un exceso de grasa corporal que puede afectar la salud. Se suele medir con el IMC (índice de masa corporal).',
+      symptoms: 'Puede asociarse con cansancio, dolor articular, dificultad para realizar actividad física y mayor riesgo de otras enfermedades como diabetes y HTA.',
+      recommendations: 'Buscar cambios sostenibles en la alimentación (control de porciones, más verduras y proteínas), aumentar actividad física progresiva, trabajar objetivos pequeños y realistas y pedir apoyo profesional. Evitar dietas muy estrictas y soluciones rápidas.'
+    },
+    dislipidemia: {
+      title: 'Dislipidemia',
+      definition: 'Es cuando hay niveles altos o desequilibrados de grasas en la sangre (colesterol o triglicéridos).',
+      symptoms: 'Generalmente no presenta síntomas. A largo plazo puede aumentar el riesgo de enfermedad cardiovascular.',
+      recommendations: 'Reducir grasas saturadas y trans (frituras, procesados), aumentar fibra soluble (avena, legumbres), incluir pescado y grasas insaturadas (aceite de oliva, frutos secos), limitar azúcares simples y mantener estilo de vida activo.'
+    },
+    educacion: {
+      title: 'Educación alimentaria',
+      definition: 'Conjunto de conocimientos y hábitos que ayudan a elegir y preparar alimentos saludables y adecuados a la cultura y el día a día.',
+      symptoms: '',
+      recommendations: 'Enfocarse en patrones alimentarios saludables, planificación de comidas, lectura de etiquetas y preparación sencilla en casa.'
+    }
+  };
+
+  // filtros
+  const filterButtons = document.querySelectorAll('.filter-btn');
+  const infoBox = document.getElementById('infoBox');
+
+  filterButtons.forEach(btn=>{
+    btn.addEventListener('click',()=>{
+      const key = btn.getAttribute('data-filter');
+      // toggle active
+      filterButtons.forEach(b=>b.classList.remove('active'));
+      btn.classList.add('active');
+      showInfo(key);
+      // scroll to infoBox on small screens
+      setTimeout(()=> infoBox.scrollIntoView({behavior:'smooth', block:'start'}), 150);
+    });
+  });
+
+  function showInfo(key){
+    const data = filterContent[key];
+    if(!data) { infoBox.style.display='none'; infoBox.innerHTML=''; return; }
+
+    let html = `<h4>${data.title}</h4>`;
+    if(data.definition) html += `<div class="info-row"><strong>¿Qué es?</strong><div class="muted">${data.definition}</div></div>`;
+    if(data.symptoms) html += `<div class="info-row"><strong>Síntomas comunes</strong><div class="muted">${data.symptoms}</div></div>`;
+    if(data.recommendations) html += `<div class="info-row"><strong>Recomendaciones generales</strong><div class="muted">${data.recommendations}</div></div>`;
+
+    // contenido extra para educación alimentaria
+    if(key==='educacion' || key==='educacion' || key==='educacion'){
+      html += `<hr style="margin:10px 0">`;
+      html += `<div><strong>Requerimientos (orientación general)</strong><div class="muted" style="margin-top:6px">Carbohidratos 45–55% del total; Proteínas 15–25% (aprox. 0.8–1.2 g/kg/día); Grasas 25–35% con preferencia por insaturadas.</div></div>`;
+      html += `<div style="margin-top:8px"><strong>Plato saludable (ejemplo):</strong><div class="muted" style="margin-top:6px">50% verduras/ensalada, 25% fuente de carbohidratos integrales, 25% proteína magra + porción de grasa saludable.</div>`;
+      // imagen del plato desde Drive
+      html += `<img class="plate-img" src="https://drive.google.com/uc?export=view&id=1rn9kLVJ7A9bINUTJtg8bvzGSlyxndAax" alt="Plato saludable">`;
+      html += `</div>`;
+      html += `<div style="margin-top:10px"><strong>Ejemplos prácticos</strong><div class="muted" style="margin-top:6px"><strong>Desayuno:</strong> Avena con fruta y semillas.<br><strong>Almuerzo:</strong> Arroz integral, proteína magra, gran ensalada y legumbres.<br><strong>Cena:</strong> Pescado al horno, vegetales y porción pequeña de quinoa.</div></div>`;
+    }
+
+    infoBox.innerHTML = html;
+    infoBox.style.display = 'block';
+  }
+
+  // MCQ checking function
+  function checkAnswer(qName, correctValue, correctMsg){
+    const radios = document.getElementsByName(qName);
+    let selected = null;
+    for (const r of radios){
+      if (r.checked) { selected = r.value; break; }
+    }
+    const fb = document.getElementById('fb-' + qName);
+    if(!fb) return;
+    fb.style.display = 'block';
+    if(selected === null){
+      fb.style.background = '#fff3cd'; fb.style.borderLeft = '4px solid #f0ad4e';
+      fb.innerText = 'Selecciona una opción antes de responder.';
+      return;
+    }
+    if(selected === correctValue){
+      fb.style.background = '#e9f7ef'; fb.style.borderLeft = '4px solid var(--jade)';
+      fb.innerText = correctMsg;
+    } else {
+      fb.style.background = '#fff0f0'; fb.style.borderLeft = '4px solid #e05a5a';
+      fb.innerText = 'Respuesta incorrecta. ' + correctMsg;
+    }
+    fb.scrollIntoView({behavior:'smooth', block:'center'});
+  }
+
+  // cerrar info al dar click fuera (opcional): al hacer click en main se mantiene; si quieres quitarlo, coméntalo
+  document.addEventListener('click', (e)=>{
+    const insideFilter = e.target.closest('.filters');
+    const isFilterBtn = e.target.classList && e.target.classList.contains('filter-btn');
+    if(!insideFilter && !isFilterBtn){
+      // no ocultamos automáticamente para que usuario pueda leer; comentar si no se desea
+      // filterButtons.forEach(b=>b.classList.remove('active'));
+      // infoBox.style.display='none';
+    }
+  });
+
+  // inicial: mostrar nada o una guía breve
+  // showInfo('dm2'); // descomenta si quieres que uno esté abierto al cargar
+</script>
+
+</body>
+</html>
